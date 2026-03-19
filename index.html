@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생활기록부 - 금옥여자고등학교 3학년 8반</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e429f;
+    --primary-light: #ebf5ff;
+    --secondary: #0e9f6e;
+    --accent: #ff8a4c;
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --text-light: #9ca3af;
+    --grade1: #3b82f6;
+    --grade2: #8b5cf6;
+    --grade3: #ef4444;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    z-index: 100;
+  }
+  .app-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .app-header .subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+  .header-meta {
+    font-size: 12px;
+    opacity: 0.7;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* Layout */
+  .app-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 60px);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .sidebar-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border);
+    background: #f9fafb;
+  }
+  .sidebar-header h2 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+  }
+  .student-count {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+  .student-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .student-item {
+    display: flex;
+    align-items: center;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    gap: 10px;
+  }
+  .student-item:hover {
+    background: var(--primary-light);
+  }
+  .student-item.active {
+    background: var(--primary-light);
+    border-left-color: var(--primary);
+  }
+  .student-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .student-item.active .student-avatar {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+  }
+  .student-info { flex: 1; min-width: 0; }
+  .student-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .student-id {
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* Main content */
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+  }
+
+  /* Placeholder */
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .placeholder svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.2;
+    margin-bottom: 20px;
+  }
+  .placeholder h3 { font-size: 18px; font-weight: 600; }
+  .placeholder p { font-size: 14px; margin-top: 8px; }
+
+  /* Student profile */
+  .profile-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+  .profile-info h2 { font-size: 24px; font-weight: 700; }
+  .profile-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .profile-meta-item {
+    font-size: 13px;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Section tabs */
+  .section-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 8px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.15s;
+    color: var(--text-muted);
+    background: transparent;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--bg); color: var(--text); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(26,86,219,0.35);
+  }
+
+  /* Section panels */
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f9fafb;
+  }
+  .card-header h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+  .card-body { padding: 20px; }
+
+  /* Grade badge */
+  .grade-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .grade-badge.g1 { background: #dbeafe; color: #1d4ed8; }
+  .grade-badge.g2 { background: #ede9fe; color: #6d28d9; }
+  .grade-badge.g3 { background: #fee2e2; color: #b91c1c; }
+
+  /* History table */
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .history-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .history-card-header {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .history-card-header.g1 { background: #dbeafe; color: #1d4ed8; }
+  .history-card-header.g2 { background: #ede9fe; color: #6d28d9; }
+  .history-card-header.g3 { background: #fee2e2; color: #b91c1c; }
+  .history-card-body { padding: 12px 14px; }
+  .history-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 3px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .history-row:last-child { border-bottom: none; }
+  .history-row .label { color: var(--text-muted); }
+  .history-row .value { font-weight: 600; color: var(--text); }
+
+  /* Attendance table */
+  .attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .attendance-table th {
+    background: #f9fafb;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    font-size: 12px;
+  }
+  .attendance-table td {
+    padding: 9px 12px;
+    text-align: center;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .attendance-table tr:last-child td { border-bottom: none; }
+  .attendance-table tr:hover td { background: #fafafa; }
+  .num-cell { font-variant-numeric: tabular-nums; }
+  .num-zero { color: var(--text-light); }
+  .num-low { color: #f59e0b; font-weight: 600; }
+  .num-high { color: #ef4444; font-weight: 700; }
+  .note-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Activity items */
+  .activity-item {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .activity-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .domain-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .domain-자율활동 { background: #fef3c7; color: #92400e; }
+  .domain-동아리활동 { background: #d1fae5; color: #065f46; }
+  .domain-진로활동 { background: #ede9fe; color: #4c1d95; }
+  .domain-봉사활동 { background: #fee2e2; color: #991b1b; }
+  .hours-badge {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+  .activity-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #374151;
+    word-break: keep-all;
+  }
+  .extra-info {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .extra-chip {
+    padding: 3px 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Volunteer table */
+  .volunteer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .volunteer-table th {
+    background: #f9fafb;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    font-size: 12px;
+  }
+  .volunteer-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+  }
+  .volunteer-table tr:last-child td { border-bottom: none; }
+  .volunteer-table tr:hover td { background: #fafafa; }
+
+  /* Grades */
+  .grades-section { margin-bottom: 20px; }
+  .grades-section h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .grade-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    background: #fafafa;
+  }
+  .grade-card:hover { background: var(--primary-light); border-color: #bfdbfe; }
+  .grade-subject { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .grade-detail { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; }
+  .grade-level {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .level-A { background: #d1fae5; color: #065f46; }
+  .level-B { background: #dbeafe; color: #1d4ed8; }
+  .level-C { background: #fef3c7; color: #92400e; }
+  .level-D { background: #fee2e2; color: #991b1b; }
+  .level-E { background: #f3f4f6; color: #6b7280; }
+
+  /* Notes (세특) */
+  .subject-notes-item {
+    margin-bottom: 12px;
+    padding: 14px;
+    background: #f9fafb;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--primary);
+  }
+  .subject-notes-item h5 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .subject-notes-item p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #374151;
+    word-break: keep-all;
+  }
+
+  /* Behavior comments */
+  .comment-card {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .comment-card:last-child { margin-bottom: 0; }
+  .comment-header {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .comment-header.g1 { background: #dbeafe; color: #1d4ed8; }
+  .comment-header.g2 { background: #ede9fe; color: #6d28d9; }
+  .comment-header.g3 { background: #fee2e2; color: #b91c1c; }
+  .comment-body {
+    padding: 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #374151;
+    word-break: keep-all;
+  }
+
+  /* Scroll & empty */
+  .no-data {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-light);
+    font-size: 13px;
+  }
+
+  /* Loading */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-value { font-size: 22px; font-weight: 800; color: var(--primary); }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .term-label {
+    display: inline-block;
+    padding: 1px 6px;
+    background: #e5e7eb;
+    color: #6b7280;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { width: 72px; }
+    .student-info { display: none; }
+    .student-item { justify-content: center; padding: 9px; }
+    .main-content { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>학생 생활기록부</h1>
+    <div class="subtitle" id="header-subtitle">금옥여자고등학교 · 로딩 중...</div>
+  </div>
+  <div class="header-meta" id="header-meta"></div>
+</header>
+
+<div class="app-body">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>학생 목록</h2>
+      <div class="student-count" id="student-count">불러오는 중...</div>
+    </div>
+    <div class="student-list" id="student-list"></div>
+  </aside>
+
+  <main class="main-content" id="main-content">
+    <div class="loading" id="loading-indicator">
+      <div class="spinner"></div>
+      <div style="color:var(--text-muted);font-size:14px;">데이터를 불러오는 중입니다...</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const FILES = {
+  history:    '01_학년이력.parsed.json',
+  attendance: '02_출결상황.parsed.json',
+  creative:   '03_창의적체험활동상황.parsed.json',
+  volunteer:  '04_봉사활동상황.parsed.json',
+  grades:     '05_교과학습발달상황.parsed.json',
+  notes:      '06_세부능력및특기사항.parsed.json',
+  behavior:   '07_행동특성및종합의견.parsed.json',
+};
+
+let DB = {};
+let studentList = [];
+let currentStudent = null;
+
+async function loadAll() {
+  try {
+    const entries = await Promise.all(
+      Object.entries(FILES).map(async ([key, file]) => {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(`${file} 로드 실패`);
+        const data = await res.json();
+        return [key, data];
+      })
+    );
+    entries.forEach(([k, v]) => DB[k] = v);
+    init();
+  } catch(e) {
+    document.getElementById('loading-indicator').innerHTML =
+      `<div style="color:#ef4444;text-align:center;padding:30px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:8px">데이터 로드 실패</div>
+        <div style="font-size:13px;color:#6b7280">${e.message}</div>
+        <div style="font-size:12px;color:#9ca3af;margin-top:12px">터미널에서 이 폴더로 이동 후:<br><code style="background:#f3f4f6;padding:2px 6px;border-radius:4px">python -m http.server 8080</code><br>실행 후 브라우저에서 접속하세요.</div>
+      </div>`;
+  }
+}
+
+function init() {
+  const meta = DB.history.meta;
+  document.getElementById('header-subtitle').textContent =
+    `${meta.school_name} · ${meta.class_grade}학년 ${meta.class_no}반`;
+  document.getElementById('header-meta').innerHTML =
+    `<div>${meta.user} 선생님</div><div>출력일: ${meta.export_date}</div>`;
+
+  // Build student list from history file
+  studentList = DB.history.students;
+  document.getElementById('student-count').textContent = `총 ${studentList.length}명`;
+
+  const listEl = document.getElementById('student-list');
+  studentList.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'student-item';
+    div.dataset.idx = i;
+    div.innerHTML = `
+      <div class="student-avatar">${s.name[0]}</div>
+      <div class="student-info">
+        <div class="student-name">${s.name}</div>
+        <div class="student-id">${s.student_id}</div>
+      </div>`;
+    div.addEventListener('click', () => selectStudent(i, div));
+    listEl.appendChild(div);
+  });
+
+  document.getElementById('loading-indicator').style.display = 'none';
+  showPlaceholder();
+}
+
+function showPlaceholder() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="placeholder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+      </svg>
+      <h3>학생을 선택하세요</h3>
+      <p>왼쪽 목록에서 학생을 클릭하면 생활기록부를 확인할 수 있습니다.</p>
+    </div>`;
+}
+
+function selectStudent(idx, el) {
+  document.querySelectorAll('.student-item').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  currentStudent = studentList[idx];
+  renderStudent(currentStudent);
+}
+
+function renderStudent(s) {
+  const name = s.name;
+  const key = s.student_key;
+
+  // Find data in each file by name match
+  const hist = s; // already from history
+  const attn = findByName(DB.attendance.students, name);
+  const creat = findByName(DB.creative.students, name);
+  const vol = findByName(DB.volunteer.students, name);
+  const gr = findByName(DB.grades.students, name);
+  const nt = findByName(DB.notes.students, name);
+  const beh = findByName(DB.behavior.students, name);
+
+  const totalVolHours = vol ? vol.entries.reduce((a,e) => a + (e.hours||0), 0) : 0;
+
+  let html = `
+    <div class="profile-header">
+      <div class="profile-avatar">${name[0]}</div>
+      <div class="profile-info">
+        <h2>${name}</h2>
+        <div class="profile-meta">
+          <span class="profile-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            3학년 8반 ${s.current_no}번
+          </span>
+          <span class="profile-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            학번: ${s.student_id}
+          </span>
+          <span class="profile-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            담임: 김정근 선생님
+          </span>
+          <span class="profile-meta-item">
+            봉사 ${totalVolHours.toFixed(0)}시간
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-tabs">
+      <button class="tab-btn active" onclick="showTab('tab-history',this)">학년이력</button>
+      <button class="tab-btn" onclick="showTab('tab-attendance',this)">출결상황</button>
+      <button class="tab-btn" onclick="showTab('tab-creative',this)">창의적체험활동</button>
+      <button class="tab-btn" onclick="showTab('tab-volunteer',this)">봉사활동</button>
+      <button class="tab-btn" onclick="showTab('tab-grades',this)">교과학습</button>
+      <button class="tab-btn" onclick="showTab('tab-notes',this)">세부능력·특기</button>
+      <button class="tab-btn" onclick="showTab('tab-behavior',this)">행동특성·종합</button>
+    </div>
+
+    <div id="tab-history" class="section-panel active">
+      ${renderHistory(hist)}
+    </div>
+    <div id="tab-attendance" class="section-panel">
+      ${renderAttendance(attn)}
+    </div>
+    <div id="tab-creative" class="section-panel">
+      ${renderCreative(creat)}
+    </div>
+    <div id="tab-volunteer" class="section-panel">
+      ${renderVolunteer(vol)}
+    </div>
+    <div id="tab-grades" class="section-panel">
+      ${renderGrades(gr)}
+    </div>
+    <div id="tab-notes" class="section-panel">
+      ${renderNotes(nt)}
+    </div>
+    <div id="tab-behavior" class="section-panel">
+      ${renderBehavior(beh)}
+    </div>
+  `;
+
+  document.getElementById('main-content').innerHTML = html;
+}
+
+function findByName(arr, name) {
+  if (!arr) return null;
+  return arr.find(s => s.name === name) || null;
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function gradeClass(g) {
+  return g == 1 ? 'g1' : g == 2 ? 'g2' : 'g3';
+}
+function gradeLabel(g) {
+  return `${g}학년`;
+}
+
+/* ---- 학년이력 ---- */
+function renderHistory(s) {
+  if (!s || !s.entries) return `<div class="no-data">데이터 없음</div>`;
+  const cards = s.entries.map(e => `
+    <div class="history-card">
+      <div class="history-card-header ${gradeClass(e.school_grade)}">${gradeLabel(e.school_grade)}</div>
+      <div class="history-card-body">
+        <div class="history-row"><span class="label">반</span><span class="value">${e.class_no}반</span></div>
+        <div class="history-row"><span class="label">번호</span><span class="value">${e.student_no}번</span></div>
+        <div class="history-row"><span class="label">담임</span><span class="value">${e.homeroom_teacher}</span></div>
+      </div>
+    </div>`).join('');
+  return `
+    <div class="card">
+      <div class="card-header"><h3>학년별 이력</h3></div>
+      <div class="card-body">
+        <div class="history-grid">${cards}</div>
+      </div>
+    </div>`;
+}
+
+/* ---- 출결상황 ---- */
+function renderAttendance(s) {
+  if (!s || !s.records) return `<div class="no-data">데이터 없음</div>`;
+
+  const rows = s.records.map(r => {
+    const abs = r.absence, lat = r.late, early = r.early_leave, res = r.result;
+    const totalAbsence = (abs.sick||0)+(abs.unexcused||0)+(abs.other||0);
+    const totalLate = (lat.sick||0)+(lat.unexcused||0)+(lat.other||0);
+    const totalEarly = (early.sick||0)+(early.unexcused||0)+(early.other||0);
+
+    function numCell(v) {
+      if (!v) return `<span class="num-zero">-</span>`;
+      if (v >= 10) return `<span class="num-high">${v}</span>`;
+      if (v >= 3) return `<span class="num-low">${v}</span>`;
+      return `${v}`;
+    }
+
+    return `<tr>
+      <td><span class="grade-badge ${gradeClass(r.school_grade)}">${gradeLabel(r.school_grade)}</span></td>
+      <td>${r.school_days || '-'}</td>
+      <td class="num-cell">${numCell(abs.sick)}</td>
+      <td class="num-cell">${numCell(abs.unexcused)}</td>
+      <td class="num-cell">${numCell(lat.sick)}</td>
+      <td class="num-cell">${numCell(lat.unexcused)}</td>
+      <td class="num-cell">${numCell(early.sick)}</td>
+      <td class="num-cell">${numCell(early.unexcused)}</td>
+      <td class="num-cell">${numCell((res.sick||0)+(res.unexcused||0)+(res.other||0)) }</td>
+      <td>${r.note ? `<span class="note-chip">${r.note}</span>` : '<span class="num-zero">-</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="card-header"><h3>출결상황</h3></div>
+      <div class="card-body" style="overflow-x:auto">
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th rowspan="2">학년</th>
+              <th rowspan="2">수업일수</th>
+              <th colspan="2">결석</th>
+              <th colspan="2">지각</th>
+              <th colspan="2">조퇴</th>
+              <th rowspan="2">기타결석</th>
+              <th rowspan="2">비고</th>
+            </tr>
+            <tr>
+              <th>질병</th><th>미인정</th>
+              <th>질병</th><th>미인정</th>
+              <th>질병</th><th>미인정</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+/* ---- 창의적 체험활동 ---- */
+function renderCreative(s) {
+  if (!s || !s.activities) return `<div class="no-data">데이터 없음</div>`;
+
+  const grades = [1, 2, 3];
+  let html = '';
+
+  grades.forEach(g => {
+    const acts = s.activities.filter(a => a.school_grade === g && a.details);
+    if (!acts.length) return;
+
+    const items = acts.map(a => `
+      <div class="activity-item">
+        <div class="activity-header">
+          <span class="domain-badge domain-${a.domain}">${a.domain}</span>
+          <span class="hours-badge">${a.hours}시간</span>
+        </div>
+        <p class="activity-text">${escHtml(a.details)}</p>
+        ${Object.keys(a.extra||{}).length ? `
+          <div class="extra-info">
+            ${Object.entries(a.extra).map(([k,v]) => `<span class="extra-chip">${k}: ${v}</span>`).join('')}
+          </div>` : ''}
+      </div>`).join('');
+
+    html += `
+      <div class="card">
+        <div class="card-header">
+          <span class="grade-badge ${gradeClass(g)}">${gradeLabel(g)}</span>
+          <h3>창의적 체험활동</h3>
+        </div>
+        <div class="card-body">${items}</div>
+      </div>`;
+  });
+
+  return html || `<div class="no-data">데이터 없음</div>`;
+}
+
+/* ---- 봉사활동 ---- */
+function renderVolunteer(s) {
+  if (!s || !s.entries || !s.entries.length) return `<div class="no-data">데이터 없음</div>`;
+
+  const grades = [1, 2, 3];
+  let html = '';
+
+  grades.forEach(g => {
+    const entries = s.entries.filter(e => e.school_grade === g);
+    if (!entries.length) return;
+    const totalHours = entries.reduce((a,e) => a + (e.hours||0), 0);
+
+    const rows = entries.map(e => `
+      <tr>
+        <td>${e.date_or_period}</td>
+        <td>${e.organization}</td>
+        <td>${e.activity}</td>
+        <td style="text-align:right;font-weight:600">${e.hours}h</td>
+        <td style="text-align:right;color:var(--text-muted)">${e.cumulative_grade}h</td>
+      </tr>`).join('');
+
+    html += `
+      <div class="card">
+        <div class="card-header">
+          <span class="grade-badge ${gradeClass(g)}">${gradeLabel(g)}</span>
+          <h3>봉사활동</h3>
+          <span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--secondary)">총 ${totalHours}시간</span>
+        </div>
+        <div class="card-body" style="overflow-x:auto">
+          <table class="volunteer-table">
+            <thead>
+              <tr>
+                <th>일시·기간</th>
+                <th>기관명</th>
+                <th>활동내용</th>
+                <th style="text-align:right">시간</th>
+                <th style="text-align:right">누계</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>`;
+  });
+
+  return html || `<div class="no-data">데이터 없음</div>`;
+}
+
+/* ---- 교과학습발달 ---- */
+function renderGrades(s) {
+  if (!s || !s.grades || !s.grades.length) return `<div class="no-data">데이터 없음</div>`;
+
+  const grades = [1, 2, 3];
+  let html = '';
+
+  grades.forEach(g => {
+    const gGrades = s.grades.filter(gr => gr.school_grade === g);
+    if (!gGrades.length) return;
+
+    const terms = [...new Set(gGrades.map(gr => gr.term))].sort();
+    let termHtml = '';
+
+    terms.forEach(t => {
+      const tGrades = gGrades.filter(gr => gr.term === t);
+      const cards = tGrades.map(gr => {
+        const level = gr.achievement?.level || '-';
+        const rank = gr.rank_grade;
+        const score = gr.score?.raw_score;
+        return `
+          <div class="grade-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+              <span class="grade-level level-${level}">${level}</span>
+              <span class="grade-subject">${gr.subject_name}</span>
+            </div>
+            <div class="grade-detail">
+              <span>${score != null ? `${score}점` : '-'}</span>
+              <span>${rank ? `${rank}등급` : ''}</span>
+            </div>
+            ${gr.achievement?.takers ? `<div style="font-size:11px;color:var(--text-light);margin-top:2px">${gr.achievement.takers}명 응시</div>` : ''}
+          </div>`;
+      }).join('');
+
+      termHtml += `
+        <div class="grades-section">
+          <h4><span class="term-label">${t}학기</span></h4>
+          <div class="grades-grid">${cards}</div>
+        </div>`;
+    });
+
+    html += `
+      <div class="card">
+        <div class="card-header">
+          <span class="grade-badge ${gradeClass(g)}">${gradeLabel(g)}</span>
+          <h3>교과학습발달상황</h3>
+        </div>
+        <div class="card-body">${termHtml}</div>
+      </div>`;
+  });
+
+  return html || `<div class="no-data">데이터 없음</div>`;
+}
+
+/* ---- 세부능력 및 특기사항 ---- */
+function renderNotes(s) {
+  if (!s || !s.notes || !s.notes.length) return `<div class="no-data">데이터 없음</div>`;
+
+  const grades = [1, 2, 3];
+  let html = '';
+
+  grades.forEach(g => {
+    const noteRecords = s.notes.filter(n => n.school_grade === g);
+    if (!noteRecords.length) return;
+
+    noteRecords.forEach(nr => {
+      if (!nr.by_subject || !nr.by_subject.length) return;
+      const items = nr.by_subject.map(sub => `
+        <div class="subject-notes-item">
+          <h5>${sub.subject}</h5>
+          <p>${escHtml(sub.text)}</p>
+        </div>`).join('');
+
+      html += `
+        <div class="card">
+          <div class="card-header">
+            <span class="grade-badge ${gradeClass(g)}">${gradeLabel(g)}</span>
+            <h3>세부능력 및 특기사항</h3>
+          </div>
+          <div class="card-body">${items}</div>
+        </div>`;
+    });
+  });
+
+  return html || `<div class="no-data">데이터 없음</div>`;
+}
+
+/* ---- 행동특성 및 종합의견 ---- */
+function renderBehavior(s) {
+  if (!s || !s.comments || !s.comments.length) return `<div class="no-data">데이터 없음</div>`;
+
+  const cards = s.comments.map(c => `
+    <div class="comment-card">
+      <div class="comment-header ${gradeClass(c.school_grade)}">
+        <span>${gradeLabel(c.school_grade)}</span>
+        <span style="font-weight:400;margin-left:4px">${c.class_no}반 ${c.student_no}번</span>
+      </div>
+      <div class="comment-body">${escHtml(c.comment)}</div>
+    </div>`).join('');
+
+  return `
+    <div class="card">
+      <div class="card-header"><h3>행동특성 및 종합의견</h3></div>
+      <div class="card-body">${cards}</div>
+    </div>`;
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>');
+}
+
+loadAll();
+</script>
+</body>
+</html>
